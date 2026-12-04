@@ -1,0 +1,1199 @@
+{
+  "client_token": "erp_wf1_1795597837",
+  "title": "ERP备料自动建单与归组（有订单）",
+  "steps": [
+    {
+      "id": "source",
+      "type": "AddRecordTrigger",
+      "title": "新增有订单的ERP备料行",
+      "next": "find_order",
+      "data": {
+        "table_name": "ERP备料原始记录",
+        "watched_field_name": "需求ID",
+        "trigger_control_list": [
+          "pasteUpdate",
+          "automationBatchUpdate",
+          "syncUpdate",
+          "appendImport",
+          "openAPIBatchUpdate"
+        ],
+        "condition_list": [
+          {
+            "conjunction": "and",
+            "conditions": [
+              {
+                "field_name": "ERP订单号标准值",
+                "operator": "isNotEmpty",
+                "value": []
+              },
+              {
+                "field_name": "所属备料组",
+                "operator": "isEmpty",
+                "value": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "find_order",
+      "type": "FindRecordAction",
+      "title": "按ERP订单号查找订单总览",
+      "next": "check_order",
+      "data": {
+        "table_name": "订单总览",
+        "field_names": [
+          "ERP订单号",
+          "款式名称"
+        ],
+        "should_proceed_when_no_results": true,
+        "filter_info": {
+          "conjunction": "and",
+          "conditions": [
+            {
+              "field_name": "ERP订单号",
+              "operator": "is",
+              "value": [
+                {
+                  "value_type": "ref",
+                  "value": "$.source.fldhUgzRig"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "check_order",
+      "type": "IfElseBranch",
+      "title": "判断订单是否已存在",
+      "next": null,
+      "children": {
+        "links": [
+          {
+            "kind": "if_true",
+            "to": "add_order",
+            "label": "new_order",
+            "desc": "订单不存在"
+          },
+          {
+            "kind": "if_false",
+            "to": "find_prep",
+            "label": "existing_order",
+            "desc": "订单已存在"
+          }
+        ]
+      },
+      "data": {
+        "condition": {
+          "conjunction": "or",
+          "conditions": [
+            {
+              "conjunction": "and",
+              "conditions": [
+                {
+                  "left_value": {
+                    "value_type": "ref",
+                    "value": "$.find_order.recordNum"
+                  },
+                  "operator": "is",
+                  "right_value": [
+                    {
+                      "value_type": "number",
+                      "value": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add_order",
+      "type": "AddRecordAction",
+      "title": "新建订单总览",
+      "next": "new_ord_prep_cat",
+      "data": {
+        "table_name": "订单总览",
+        "field_values": [
+          {
+            "field_name": "ERP订单号",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldhUgzRig"
+              }
+            ]
+          },
+          {
+            "field_name": "款式名称",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldnWhSFXZ"
+              }
+            ]
+          },
+          {
+            "field_name": "跟单员",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldo8GmBEU"
+              }
+            ]
+          },
+          {
+            "field_name": "货期",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldhRFFXuH"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_ord_prep_cat",
+      "type": "SwitchBranch",
+      "title": "按费用类别建备料",
+      "next": null,
+      "children": {
+        "links": [
+          {
+            "kind": "case",
+            "to": "new_ord_prep_main",
+            "label": "branch_1",
+            "desc": "主料"
+          },
+          {
+            "kind": "case",
+            "to": "new_ord_prep_aux",
+            "label": "branch_2",
+            "desc": "辅料"
+          },
+          {
+            "kind": "case",
+            "to": "new_ord_prep_other",
+            "label": "branch_3",
+            "desc": "待分类"
+          }
+        ]
+      },
+      "data": {
+        "mode": "exclusive",
+        "no_match_action": "fail",
+        "child_branch_list": [
+          {
+            "name": "主料",
+            "condition": {
+              "conjunction": "or",
+              "conditions": [
+                {
+                  "conjunction": "and",
+                  "conditions": [
+                    {
+                      "left_value": {
+                        "value_type": "ref",
+                        "value": "$.source.fldTEvc98C"
+                      },
+                      "operator": "is",
+                      "right_value": [
+                        {
+                          "value_type": "text",
+                          "value": "主料"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "辅料",
+            "condition": {
+              "conjunction": "or",
+              "conditions": [
+                {
+                  "conjunction": "and",
+                  "conditions": [
+                    {
+                      "left_value": {
+                        "value_type": "ref",
+                        "value": "$.source.fldTEvc98C"
+                      },
+                      "operator": "is",
+                      "right_value": [
+                        {
+                          "value_type": "text",
+                          "value": "辅料"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "待分类",
+            "condition": {
+              "conjunction": "or",
+              "conditions": [
+                {
+                  "conjunction": "and",
+                  "conditions": [
+                    {
+                      "left_value": {
+                        "value_type": "ref",
+                        "value": "$.source.fldTEvc98C"
+                      },
+                      "operator": "is",
+                      "right_value": [
+                        {
+                          "value_type": "text",
+                          "value": "待分类"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_ord_prep_main",
+      "type": "AddRecordAction",
+      "title": "新建主料备料组",
+      "next": null,
+      "data": {
+        "table_name": "备料清单",
+        "field_values": [
+          {
+            "field_name": "备料组ID",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldMT52jBT"
+              }
+            ]
+          },
+          {
+            "field_name": "物料名称",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldKh6qald"
+              }
+            ]
+          },
+          {
+            "field_name": "颜色",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldUsXgQX1"
+              }
+            ]
+          },
+          {
+            "field_name": "采购规格",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldbixbPBw"
+              }
+            ]
+          },
+          {
+            "field_name": "标准单位",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fld6qTh6u6"
+              }
+            ]
+          },
+          {
+            "field_name": "费用类别",
+            "value": [
+              {
+                "value_type": "option",
+                "value": {
+                  "name": "主料"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "原主辅标签",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldf5tXsxw"
+              }
+            ]
+          },
+          {
+            "field_name": "规格明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldvxeNBXx"
+              }
+            ]
+          },
+          {
+            "field_name": "单位提示",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldN4zkBmL"
+              }
+            ]
+          },
+          {
+            "field_name": "原始明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.record",
+                "extra_info": {
+                  "table_name": "ERP备料原始记录"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "所属订单",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.add_order.record",
+                "extra_info": {
+                  "table_name": "订单总览"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_ord_prep_aux",
+      "type": "AddRecordAction",
+      "title": "新建辅料备料组",
+      "next": null,
+      "data": {
+        "table_name": "备料清单",
+        "field_values": [
+          {
+            "field_name": "备料组ID",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldMT52jBT"
+              }
+            ]
+          },
+          {
+            "field_name": "物料名称",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldKh6qald"
+              }
+            ]
+          },
+          {
+            "field_name": "颜色",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldUsXgQX1"
+              }
+            ]
+          },
+          {
+            "field_name": "采购规格",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldbixbPBw"
+              }
+            ]
+          },
+          {
+            "field_name": "标准单位",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fld6qTh6u6"
+              }
+            ]
+          },
+          {
+            "field_name": "费用类别",
+            "value": [
+              {
+                "value_type": "option",
+                "value": {
+                  "name": "辅料"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "原主辅标签",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldf5tXsxw"
+              }
+            ]
+          },
+          {
+            "field_name": "规格明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldvxeNBXx"
+              }
+            ]
+          },
+          {
+            "field_name": "单位提示",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldN4zkBmL"
+              }
+            ]
+          },
+          {
+            "field_name": "原始明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.record",
+                "extra_info": {
+                  "table_name": "ERP备料原始记录"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "所属订单",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.add_order.record",
+                "extra_info": {
+                  "table_name": "订单总览"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_ord_prep_other",
+      "type": "AddRecordAction",
+      "title": "新建待分类备料组",
+      "next": null,
+      "data": {
+        "table_name": "备料清单",
+        "field_values": [
+          {
+            "field_name": "备料组ID",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldMT52jBT"
+              }
+            ]
+          },
+          {
+            "field_name": "物料名称",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldKh6qald"
+              }
+            ]
+          },
+          {
+            "field_name": "颜色",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldUsXgQX1"
+              }
+            ]
+          },
+          {
+            "field_name": "采购规格",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldbixbPBw"
+              }
+            ]
+          },
+          {
+            "field_name": "标准单位",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fld6qTh6u6"
+              }
+            ]
+          },
+          {
+            "field_name": "费用类别",
+            "value": [
+              {
+                "value_type": "option",
+                "value": {
+                  "name": "待分类"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "原主辅标签",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldf5tXsxw"
+              }
+            ]
+          },
+          {
+            "field_name": "规格明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldvxeNBXx"
+              }
+            ]
+          },
+          {
+            "field_name": "单位提示",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldN4zkBmL"
+              }
+            ]
+          },
+          {
+            "field_name": "原始明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.record",
+                "extra_info": {
+                  "table_name": "ERP备料原始记录"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "所属订单",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.add_order.record",
+                "extra_info": {
+                  "table_name": "订单总览"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "find_prep",
+      "type": "FindRecordAction",
+      "title": "按备料组键查找备料清单",
+      "next": "check_prep",
+      "data": {
+        "table_name": "备料清单",
+        "field_names": [
+          "备料组ID",
+          "物料名称"
+        ],
+        "should_proceed_when_no_results": true,
+        "filter_info": {
+          "conjunction": "and",
+          "conditions": [
+            {
+              "field_name": "备料组ID",
+              "operator": "is",
+              "value": [
+                {
+                  "value_type": "ref",
+                  "value": "$.source.fldMT52jBT"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "check_prep",
+      "type": "IfElseBranch",
+      "title": "判断备料组是否已存在",
+      "next": null,
+      "children": {
+        "links": [
+          {
+            "kind": "if_true",
+            "to": "link_prep",
+            "label": "existing_prep",
+            "desc": "备料组已存在"
+          },
+          {
+            "kind": "if_false",
+            "to": "ex_ord_prep_cat",
+            "label": "new_prep",
+            "desc": "新建备料组"
+          }
+        ]
+      },
+      "data": {
+        "condition": {
+          "conjunction": "or",
+          "conditions": [
+            {
+              "conjunction": "and",
+              "conditions": [
+                {
+                  "left_value": {
+                    "value_type": "ref",
+                    "value": "$.find_prep.recordNum"
+                  },
+                  "operator": "isGreater",
+                  "right_value": [
+                    {
+                      "value_type": "number",
+                      "value": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link_prep",
+      "type": "SetRecordAction",
+      "title": "关联到已有备料组",
+      "next": null,
+      "data": {
+        "table_name": "ERP备料原始记录",
+        "max_set_record_num": 1,
+        "ref_info": {
+          "step_id": "source"
+        },
+        "filter_info": null,
+        "field_values": [
+          {
+            "field_name": "所属备料组",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.find_prep.firstfieldsRecord",
+                "extra_info": {
+                  "table_name": "备料清单"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex_ord_prep_cat",
+      "type": "SwitchBranch",
+      "title": "按费用类别建备料",
+      "next": null,
+      "children": {
+        "links": [
+          {
+            "kind": "case",
+            "to": "ex_ord_prep_main",
+            "label": "branch_1",
+            "desc": "主料"
+          },
+          {
+            "kind": "case",
+            "to": "ex_ord_prep_aux",
+            "label": "branch_2",
+            "desc": "辅料"
+          },
+          {
+            "kind": "case",
+            "to": "ex_ord_prep_other",
+            "label": "branch_3",
+            "desc": "待分类"
+          }
+        ]
+      },
+      "data": {
+        "mode": "exclusive",
+        "no_match_action": "fail",
+        "child_branch_list": [
+          {
+            "name": "主料",
+            "condition": {
+              "conjunction": "or",
+              "conditions": [
+                {
+                  "conjunction": "and",
+                  "conditions": [
+                    {
+                      "left_value": {
+                        "value_type": "ref",
+                        "value": "$.source.fldTEvc98C"
+                      },
+                      "operator": "is",
+                      "right_value": [
+                        {
+                          "value_type": "text",
+                          "value": "主料"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "辅料",
+            "condition": {
+              "conjunction": "or",
+              "conditions": [
+                {
+                  "conjunction": "and",
+                  "conditions": [
+                    {
+                      "left_value": {
+                        "value_type": "ref",
+                        "value": "$.source.fldTEvc98C"
+                      },
+                      "operator": "is",
+                      "right_value": [
+                        {
+                          "value_type": "text",
+                          "value": "辅料"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "待分类",
+            "condition": {
+              "conjunction": "or",
+              "conditions": [
+                {
+                  "conjunction": "and",
+                  "conditions": [
+                    {
+                      "left_value": {
+                        "value_type": "ref",
+                        "value": "$.source.fldTEvc98C"
+                      },
+                      "operator": "is",
+                      "right_value": [
+                        {
+                          "value_type": "text",
+                          "value": "待分类"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex_ord_prep_main",
+      "type": "AddRecordAction",
+      "title": "新建主料备料组",
+      "next": null,
+      "data": {
+        "table_name": "备料清单",
+        "field_values": [
+          {
+            "field_name": "备料组ID",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldMT52jBT"
+              }
+            ]
+          },
+          {
+            "field_name": "物料名称",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldKh6qald"
+              }
+            ]
+          },
+          {
+            "field_name": "颜色",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldUsXgQX1"
+              }
+            ]
+          },
+          {
+            "field_name": "采购规格",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldbixbPBw"
+              }
+            ]
+          },
+          {
+            "field_name": "标准单位",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fld6qTh6u6"
+              }
+            ]
+          },
+          {
+            "field_name": "费用类别",
+            "value": [
+              {
+                "value_type": "option",
+                "value": {
+                  "name": "主料"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "原主辅标签",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldf5tXsxw"
+              }
+            ]
+          },
+          {
+            "field_name": "规格明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldvxeNBXx"
+              }
+            ]
+          },
+          {
+            "field_name": "单位提示",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldN4zkBmL"
+              }
+            ]
+          },
+          {
+            "field_name": "原始明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.record",
+                "extra_info": {
+                  "table_name": "ERP备料原始记录"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "所属订单",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.find_order.firstfieldsRecord",
+                "extra_info": {
+                  "table_name": "订单总览"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex_ord_prep_aux",
+      "type": "AddRecordAction",
+      "title": "新建辅料备料组",
+      "next": null,
+      "data": {
+        "table_name": "备料清单",
+        "field_values": [
+          {
+            "field_name": "备料组ID",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldMT52jBT"
+              }
+            ]
+          },
+          {
+            "field_name": "物料名称",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldKh6qald"
+              }
+            ]
+          },
+          {
+            "field_name": "颜色",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldUsXgQX1"
+              }
+            ]
+          },
+          {
+            "field_name": "采购规格",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldbixbPBw"
+              }
+            ]
+          },
+          {
+            "field_name": "标准单位",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fld6qTh6u6"
+              }
+            ]
+          },
+          {
+            "field_name": "费用类别",
+            "value": [
+              {
+                "value_type": "option",
+                "value": {
+                  "name": "辅料"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "原主辅标签",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldf5tXsxw"
+              }
+            ]
+          },
+          {
+            "field_name": "规格明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldvxeNBXx"
+              }
+            ]
+          },
+          {
+            "field_name": "单位提示",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldN4zkBmL"
+              }
+            ]
+          },
+          {
+            "field_name": "原始明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.record",
+                "extra_info": {
+                  "table_name": "ERP备料原始记录"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "所属订单",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.find_order.firstfieldsRecord",
+                "extra_info": {
+                  "table_name": "订单总览"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex_ord_prep_other",
+      "type": "AddRecordAction",
+      "title": "新建待分类备料组",
+      "next": null,
+      "data": {
+        "table_name": "备料清单",
+        "field_values": [
+          {
+            "field_name": "备料组ID",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldMT52jBT"
+              }
+            ]
+          },
+          {
+            "field_name": "物料名称",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldKh6qald"
+              }
+            ]
+          },
+          {
+            "field_name": "颜色",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldUsXgQX1"
+              }
+            ]
+          },
+          {
+            "field_name": "采购规格",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldbixbPBw"
+              }
+            ]
+          },
+          {
+            "field_name": "标准单位",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fld6qTh6u6"
+              }
+            ]
+          },
+          {
+            "field_name": "费用类别",
+            "value": [
+              {
+                "value_type": "option",
+                "value": {
+                  "name": "待分类"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "原主辅标签",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldf5tXsxw"
+              }
+            ]
+          },
+          {
+            "field_name": "规格明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldvxeNBXx"
+              }
+            ]
+          },
+          {
+            "field_name": "单位提示",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldN4zkBmL"
+              }
+            ]
+          },
+          {
+            "field_name": "原始明细",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.record",
+                "extra_info": {
+                  "table_name": "ERP备料原始记录"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "所属订单",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.find_order.firstfieldsRecord",
+                "extra_info": {
+                  "table_name": "订单总览"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "id": "procurement_prep",
+  "pluginKey": "@official-plugins/feishu-bitable",
+  "pluginVersion": "1.0.22",
+  "name": "汇黎采购 · 备料清单",
+  "description": "只读或写入汇黎采购 Base 的「备料清单」表。",
+  "icon": "",
+  "paramsSchema": {},
+  "formValue": {
+    "appToken": "NdD9bgR5RagNars9q7hcB3pRnkb",
+    "tableID": "tblYfCSCQwbAONDm",
+    "fields": [
+      {
+        "id": "fldFNrcAfE",
+        "name": "订单号",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldMQxfPKE",
+        "name": "单位提示",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldxyAgau7",
+        "name": "同批采购单",
+        "type": 21,
+        "bizType": "DuplexLink",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldwRUU3Zu",
+        "name": "标准单位",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldGGwwguT",
+        "name": "已购量_码Y",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldJScrXf7",
+        "name": "采购规格",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fld4WNIm2L",
+        "name": "辅料合并核对键",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldNrqWBzi",
+        "name": "已购量_件PCS",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld51wPEzA",
+        "name": "颜色规格",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldejvpZSN",
+        "name": "备料明细流水",
+        "type": 1005,
+        "bizType": "AutoNumber",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldRBWfoIe",
+        "name": "订单联动键",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldIEz1yZp",
+        "name": "费用类别",
+        "type": 3,
+        "bizType": "SingleSelect",
+        "readable": true,
+        "writeable": true,
+        "enumValues": [
+          "主料",
+          "辅料",
+          "待分类"
+        ]
+      },
+      {
+        "id": "fldWrx4smb",
+        "name": "已购量_米M",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldYVfIKTd",
+        "name": "所属订单",
+        "type": 21,
+        "bizType": "DuplexLink",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "flde0TCC61",
+        "name": "备料组ID",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldTQqBfcA",
+        "name": "采购量待确认数",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldeleBPl5",
+        "name": "物料核对键",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld2BrCHid",
+        "name": "同物料采购记录",
+        "type": 21,
+        "bizType": "DuplexLink",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldIf89AhW",
+        "name": "已购量_英寸IN",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld9zagLZa",
+        "name": "系统备料键",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld2SoN1BY",
+        "name": "颜色",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldXggjiEH",
+        "name": "已购量_公斤KG",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldG7wn1rZ",
+        "name": "规格明细",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fld1ybzckk",
+        "name": "原始明细数",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld8kmKLgS",
+        "name": "关联归集",
+        "type": 21,
+        "bizType": "DuplexLink",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldO18NtTH",
+        "name": "物料名称",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldJWJHpWa",
+        "name": "已登记采购用量",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldQ0d3l17",
+        "name": "已归集金额",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldO4QoTrs",
+        "name": "参考需求量",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld131jzYb",
+        "name": "有合并采购",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldepemzcB",
+        "name": "原始明细",
+        "type": 21,
+        "bizType": "DuplexLink",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldS8ayzQS",
+        "name": "参考净需求量",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldlnHdLH5",
+        "name": "原主辅标签",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldvKzGMlb",
+        "name": "备料项",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldflhPsw5",
+        "name": "填报提示",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      }
+    ]
+  }
+}

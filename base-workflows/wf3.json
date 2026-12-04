@@ -1,0 +1,172 @@
+{
+  "client_token": "erp_wf3_1795597849",
+  "title": "ERP已购自动生成采购与归集",
+  "steps": [
+    {
+      "id": "source",
+      "type": "ChangeRecordTrigger",
+      "title": "ERP备料归组后已购触发",
+      "next": "add_purchase",
+      "data": {
+        "table_name": "ERP备料原始记录",
+        "trigger_control_list": [
+          "pasteUpdate",
+          "automationBatchUpdate",
+          "syncUpdate",
+          "appendImport"
+        ],
+        "condition_list": [
+          {
+            "conjunction": "and",
+            "conditions": [
+              {
+                "field_name": "所属备料组",
+                "operator": "isNotEmpty",
+                "value": []
+              },
+              {
+                "field_name": "ERP已购状态",
+                "operator": "is",
+                "value": [
+                  {
+                    "value_type": "text",
+                    "value": "已购"
+                  }
+                ]
+              },
+              {
+                "field_name": "关联采购记录",
+                "operator": "isEmpty",
+                "value": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "add_purchase",
+      "type": "AddRecordAction",
+      "title": "生成ERP采购记录",
+      "next": "add_alloc",
+      "data": {
+        "table_name": "采购记录",
+        "field_values": [
+          {
+            "field_name": "内部记录号",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fld1KYwnzv"
+              }
+            ]
+          },
+          {
+            "field_name": "原始记录",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.record",
+                "extra_info": {
+                  "table_name": "ERP备料原始记录"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "源需求ID",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldgbrtAFY"
+              }
+            ]
+          },
+          {
+            "field_name": "备注",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldAjyXKB5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "add_alloc",
+      "type": "AddRecordAction",
+      "title": "生成ERP费用归集",
+      "next": null,
+      "data": {
+        "table_name": "费用归集",
+        "field_values": [
+          {
+            "field_name": "归集ID",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldL5Bligp"
+              }
+            ]
+          },
+          {
+            "field_name": "金额方式",
+            "value": [
+              {
+                "value_type": "option",
+                "value": {
+                  "id": "opt9fQPFe4",
+                  "name": "单订单全额"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "对应备料",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldyVYRyMz",
+                "extra_info": {
+                  "table_name": "ERP备料原始记录"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "关联采购",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.add_purchase.record",
+                "extra_info": {
+                  "table_name": "采购记录"
+                }
+              }
+            ]
+          },
+          {
+            "field_name": "分摊已确认",
+            "value": [
+              {
+                "value_type": "boolean",
+                "value": true
+              }
+            ]
+          },
+          {
+            "field_name": "分摊依据",
+            "value": [
+              {
+                "value_type": "ref",
+                "value": "$.source.fldtp1lpIN"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

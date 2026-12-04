@@ -1,0 +1,266 @@
+{
+  "id": "procurement_header",
+  "pluginKey": "@official-plugins/feishu-bitable",
+  "pluginVersion": "1.0.22",
+  "name": "汇黎采购 · 采购单据",
+  "description": "只读或写入汇黎采购 Base 的「采购单据」表。",
+  "icon": "",
+  "paramsSchema": {},
+  "formValue": {
+    "appToken": "NdD9bgR5RagNars9q7hcB3pRnkb",
+    "tableID": "tblp6uvnRW4mjw8w",
+    "fields": [
+      {
+        "id": "fldcEZFDrk",
+        "name": "实际单位",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fld9rBH6uO",
+        "name": "实付状态",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldeEQsJzZ",
+        "name": "登记结果",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldYQBoBTt",
+        "name": "采购凭证",
+        "type": 17,
+        "bizType": "Attachment",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldVcsEKhk",
+        "name": "单据记录键",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "flda4tE0Nq",
+        "name": "物料概览",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldQdOoc9M",
+        "name": "付款凭证",
+        "type": 17,
+        "bizType": "Attachment",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldGs3F7mt",
+        "name": "供应商",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldfpf8nUT",
+        "name": "已归入订单",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld3ajQsym",
+        "name": "采购明细",
+        "type": 21,
+        "bizType": "DuplexLink",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldFI7txWD",
+        "name": "单据流水",
+        "type": 1005,
+        "bizType": "AutoNumber",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldnLRBflc",
+        "name": "本单备料",
+        "type": 18,
+        "bizType": "SingleLink",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldxIN5zqU",
+        "name": "币种",
+        "type": 3,
+        "bizType": "SingleSelect",
+        "readable": true,
+        "writeable": true,
+        "enumValues": [
+          "CNY"
+        ]
+      },
+      {
+        "id": "fldumDHNrH",
+        "name": "单据号",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldZLYJAJS",
+        "name": "下单日期",
+        "type": 5,
+        "bizType": "DateTime",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldmqyBtz2",
+        "name": "单据信息校验",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldubl16vk",
+        "name": "单据已核对",
+        "type": 7,
+        "bizType": "Checkbox",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldrdECBVr",
+        "name": "单据识别键",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldwYn0mZT",
+        "name": "合并项数",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldgeLceEd",
+        "name": "首项合并键",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldiUu1Mi4",
+        "name": "财务确认日期",
+        "type": 5,
+        "bizType": "DateTime",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldh6FLjQV",
+        "name": "单据金额校验",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldPvv7Liu",
+        "name": "合并已登记",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldMG5O1nn",
+        "name": "单据确认金额",
+        "type": 2,
+        "bizType": "Number",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldZBXNloJ",
+        "name": "本单ERP单位",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld4F5C9Ny",
+        "name": "本次采购数",
+        "type": 2,
+        "bizType": "Number",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fld1NMntdo",
+        "name": "本单备料键",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldTjoMM9w",
+        "name": "累计实付",
+        "type": 2,
+        "bizType": "Number",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldIkZMS6i",
+        "name": "同批其他颜色规格",
+        "type": 21,
+        "bizType": "DuplexLink",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldD9GiCZf",
+        "name": "合并范围校验",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld4TKP4wL",
+        "name": "采购明细合计",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      }
+    ]
+  }
+}

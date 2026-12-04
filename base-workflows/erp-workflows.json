@@ -1,0 +1,14 @@
+{
+  "wf1": {
+    "title": "ERP备料自动建单与归组（有订单）",
+    "workflow_id": "wkfz84wbyBomaK5c"
+  },
+  "wf2": {
+    "title": "ERP备料自动归组（无订单）",
+    "workflow_id": "wkfH1jbSTr0fLTJg"
+  },
+  "wf3": {
+    "title": "ERP已购自动生成采购与归集",
+    "workflow_id": "wkfIJIzvj65Zv6KT"
+  }
+}

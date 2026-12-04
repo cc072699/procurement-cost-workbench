@@ -1,0 +1,287 @@
+{
+  "id": "procurement_orders",
+  "pluginKey": "@official-plugins/feishu-bitable",
+  "pluginVersion": "1.0.22",
+  "name": "汇黎采购 · 订单总览",
+  "description": "只读或写入汇黎采购 Base 的「订单总览」表。",
+  "icon": "",
+  "paramsSchema": {},
+  "formValue": {
+    "appToken": "NdD9bgR5RagNars9q7hcB3pRnkb",
+    "tableID": "tbl1gQtOSenv7QiT",
+    "fields": [
+      {
+        "id": "fldiZdqu2y",
+        "name": "采购量_英寸IN",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldQWrayNE",
+        "name": "用量说明",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldwpq4fYx",
+        "name": "需求量_码Y",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldNWAYsEI",
+        "name": "待核对采购项数",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld3Yh708l",
+        "name": "辅料花费",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldlPutBUQ",
+        "name": "待分类花费",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldtVENa4c",
+        "name": "采购单位待确认数",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldGe7VzRE",
+        "name": "系统订单键",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldurRk9yH",
+        "name": "采购量_公斤KG",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldC041sPE",
+        "name": "关联归集",
+        "type": 21,
+        "bizType": "DuplexLink",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fld3hxdNne",
+        "name": "待填备料项数",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldOWsMRRJ",
+        "name": "需求量待确认备料数",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldaCdtJKS",
+        "name": "采购量_件PCS",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld6ejDD0b",
+        "name": "ERP订单号",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldjD7BzwQ",
+        "name": "需求量_米M",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "flditMoVQ2",
+        "name": "已登记采购用量",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld4Rhns62",
+        "name": "关联备料",
+        "type": 21,
+        "bizType": "DuplexLink",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldoWvu8y1",
+        "name": "完整性提示",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldbs39QcT",
+        "name": "款式名称",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldkLDjfPJ",
+        "name": "需求量_英寸IN",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld5EyW5JI",
+        "name": "需求量_公斤KG",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldtN614Pl",
+        "name": "单位待确认备料数",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldAP7RXxs",
+        "name": "主料花费",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldgNtHO3h",
+        "name": "本单采购明细",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldvnoo2PQ",
+        "name": "财务实付提示",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldZ73gTTw",
+        "name": "备料需求用量",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fld93SnOoo",
+        "name": "需求量_件PCS",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldr5qwHJz",
+        "name": "采购量_码Y",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldLDffu6M",
+        "name": "采购量待确认数",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldbvCgp65",
+        "name": "订单",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldGGjMxu4",
+        "name": "采购量_米M",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldNGYWd2j",
+        "name": "跟单员",
+        "type": 1,
+        "bizType": "Text",
+        "readable": true,
+        "writeable": true
+      },
+      {
+        "id": "fldsgNTddQ",
+        "name": "已归集采购花费",
+        "type": 20,
+        "bizType": "Formula",
+        "readable": true,
+        "writeable": false
+      },
+      {
+        "id": "fldcqgWZyH",
+        "name": "货期",
+        "type": 5,
+        "bizType": "DateTime",
+        "readable": true,
+        "writeable": true
+      }
+    ]
+  }
+}
