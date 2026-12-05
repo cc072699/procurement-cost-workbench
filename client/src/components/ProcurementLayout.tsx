@@ -26,7 +26,7 @@ export function ProcurementLayout() {
             </span>
             <span>
               <span className="block text-base font-semibold tracking-wide">
-                汇黎采购协同
+                采购协同
               </span>
               <span className="block text-xs font-medium text-[#d8e9df]">
                 多维表格唯一数据源

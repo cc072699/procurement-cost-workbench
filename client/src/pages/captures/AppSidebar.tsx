@@ -101,7 +101,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           <Shirt className="size-4.5" />
         </div>
         <div className="min-w-0">
-          <div className="truncate text-[15px] font-semibold tracking-tight">汇黎服饰</div>
+          <div className="truncate text-[15px] font-semibold tracking-tight">服装业务</div>
           <div className="mt-0.5 truncate text-[12px] text-white/65">外贸客户协同台</div>
         </div>
       </div>
@@ -160,7 +160,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
             </button>
           )}
         </div>
-        <div className="mt-1.5 truncate text-[12px] text-white/55">汇黎服饰 · 客户专用</div>
+        <div className="mt-1.5 truncate text-[12px] text-white/55">销售协同工作台</div>
       </div>
     </aside>
   );

@@ -6,7 +6,7 @@
 
 ## 1. 现状结论
 
-- 客户 Base 已创建：`汇黎服饰 · 外贸客户台账`，并已共享给客户 CLI 应用 `cli_aa63537cf9389d28`。
+- 客户 Base 已创建：`服装业务 · 外贸客户台账`，并已共享给客户 CLI 应用 `cli_aa63537cf9389d28`。
 - `客户台账`（`tblgZFmW3Jq3GUAP`，19 个字段）与 `报价记录`（`tblQyurkljSkv9N9`，22 个字段）均已建好；客户表当前 2 条真实记录，报价表当前 0 条记录。
 - 后端已接入真实 Bitable API，删除假的 `rec_xxx` 生成逻辑；同步失败会保留错误摘要，不再伪造成功。
 - 线上真实客户 2 条（`cc`、`Liam Carter · 英国服饰品牌`），演示客户 2 条（`cust-sample-*`）与演示报价 2 条（`hq-001`、`hq-002`）不写入正式 Base。
@@ -26,9 +26,9 @@
 
 ### 3.1 Base
 
-- 名称：`汇黎服饰 · 外贸客户台账`
+- 名称：`服装业务 · 外贸客户台账`
 - App Token：`N83XbyxrUajMWusFi0OcC7NXnfT`
-- URL：`https://icnokrxuxiqu.feishu.cn/base/N83XbyxrUajMWusFi0OcC7NXnfT`
+- URL：`[原部署地址省略]
 - 时区：`Asia/Shanghai`
 - 客户表：`tblgZFmW3Jq3GUAP`
 - 报价表：`tblQyurkljSkv9N9`
